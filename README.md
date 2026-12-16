@@ -1,0 +1,116 @@
+# SplitEasy – Group Expense Tracker
+
+A simple and responsive group expense management application built with React and Vite. SplitEasy helps friends and groups record shared expenses, calculate equal contributions, and track individual balances.
+
+## Live Demo
+
+[Open SplitEasy](https://spliteasy-shatakshi-srivastava.vercel.app/)
+
+## GitHub Repository
+
+[View Source Code](https://github.com/Shatakshi14-dotcom/spliteasy-ShatakshiSrivastava)
+
+## Features
+
+- Create and manage expense groups
+- Add 2–6 group members
+- Record expenses with description, amount, and payer
+- View a list of recorded expenses
+- Delete expenses
+- Calculate total group spending
+- Calculate equal expense share per member
+- View individual balances
+- Automatically save group and expense data using browser localStorage
+- Responsive dashboard interface
+
+## Tech Stack
+
+- React
+- JavaScript
+- Vite
+- CSS3
+- Lucide React
+- Browser localStorage
+
+## How It Works
+
+SplitEasy calculates each member's balance using:
+
+**Individual Balance = Total Amount Paid − Equal Share**
+
+A positive balance means the member is owed money. A negative balance means the member owes money.
+
+### Example
+
+For a group of three members:
+
+| Member | Amount Paid | Equal Share | Balance |
+|---|---:|---:|---:|
+| Aman | ₹900 | ₹400 | +₹500 |
+| Riya | ₹300 | ₹400 | −₹100 |
+| Karan | ₹0 | ₹400 | −₹400 |
+
+Total Expenses: ₹1,200
+
+## Run Locally
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Shatakshi14-dotcom/spliteasy-ShatakshiSrivastava.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd spliteasy-ShatakshiSrivastava
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open the localhost URL shown in your terminal.
+
+### Production Build
+
+```bash
+npm run build
+```
+
+## Data Storage
+
+The application uses browser localStorage to preserve group and expense information across page refreshes on the same browser.
+
+Data is stored locally and is not synchronized between different users or devices.
+
+## Deployment
+
+Deployed using Vercel.
+
+Live URL: https://spliteasy-shatakshi-srivastava.vercel.app/
+
+## Author
+
+**Shatakshi Srivastava**
+
+GitHub: [@Shatakshi14-dotcom](https://github.com/Shatakshi14-dotcom)
+
+---
+
+Built as part of the CodGen Virtual Internship Program – Week 1.
