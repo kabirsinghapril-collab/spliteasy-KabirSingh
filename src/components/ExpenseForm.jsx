@@ -1,21 +1,19 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { PlusCircle, Receipt } from "lucide-react";
 
-function ExpenseForm({ members, onAddExpense }) {
+function ExpenseForm({ members = [], onAddExpense }) {
   const [description, setDescription] = useState("");
   const [amount, setAmount] = useState("");
   const [paidBy, setPaidBy] = useState("");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
-  useEffect(() => {
-    if (!members.includes(paidBy)) {
-      setPaidBy(members[0] || "");
-    }
-  }, [members, paidBy]);
+  // Derive the selected payer without using useEffect.
+  const selectedPayer = members.includes(paidBy) ? paidBy : members[0] || "";
 
   async function handleSubmit(e) {
     e.preventDefault();
+    setError("");
 
     if (!description.trim()) {
       setError("Please enter an expense description.");
@@ -34,26 +32,42 @@ function ExpenseForm({ members, onAddExpense }) {
       return;
     }
 
-    if (!members.includes(paidBy)) {
+    if (!selectedPayer || !members.includes(selectedPayer)) {
       setError("Please select a valid payer.");
       return;
     }
 
+    if (typeof onAddExpense !== "function") {
+      setError("Expense service is unavailable. Please try again.");
+      return;
+    }
+
     setSaving(true);
-    setError("");
 
-    const success = await onAddExpense({
-      description: description.trim(),
-      amount: numericAmount,
-      paidBy,
-    });
+    try {
+      const success = await onAddExpense({
+        description: description.trim(),
+        amount: numericAmount,
+        paidBy: selectedPayer,
+      });
 
-    setSaving(false);
-
-    if (success) {
-      setDescription("");
-      setAmount("");
-      setError("");
+      if (success) {
+        setDescription("");
+        setAmount("");
+        setPaidBy("");
+        setError("");
+      } else {
+        setError("Could not save the expense. Please try again.");
+      }
+    } catch (err) {
+      console.error("Failed to add expense:", err);
+      setError(
+        err.response?.data?.message ||
+          err.message ||
+          "Something went wrong. Please try again.",
+      );
+    } finally {
+      setSaving(false);
     }
   }
 
@@ -80,6 +94,7 @@ function ExpenseForm({ members, onAddExpense }) {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             maxLength={80}
+            required
           />
         </div>
 
@@ -93,6 +108,7 @@ function ExpenseForm({ members, onAddExpense }) {
             step="0.01"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
+            required
           />
         </div>
 
@@ -100,19 +116,28 @@ function ExpenseForm({ members, onAddExpense }) {
           <label htmlFor="paidBy">Paid by</label>
           <select
             id="paidBy"
-            value={paidBy}
+            value={selectedPayer}
             onChange={(e) => setPaidBy(e.target.value)}
             disabled={members.length === 0}
+            required
           >
-            {members.map((member) => (
-              <option key={member} value={member}>
-                {member}
-              </option>
-            ))}
+            {members.length === 0 ? (
+              <option value="">Add members first</option>
+            ) : (
+              members.map((member) => (
+                <option key={member} value={member}>
+                  {member}
+                </option>
+              ))
+            )}
           </select>
         </div>
 
-        {error && <p className="error-message">{error}</p>}
+        {error && (
+          <p className="error-message" role="alert">
+            {error}
+          </p>
+        )}
 
         <button
           type="submit"

@@ -1,8 +1,7 @@
-
 import express from "express";
 import mongoose from "mongoose";
-import Person from "../models/Person.js";
-import Expense from "../models/Expense.js";
+import Person from "../models/person.js";
+import Expense from "../models/expense.js";
 
 const router = express.Router();
 

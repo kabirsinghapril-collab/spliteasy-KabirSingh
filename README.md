@@ -1,116 +1,188 @@
 # SplitEasy – Group Expense Tracker
 
-A simple and responsive group expense management application built with React and Vite. SplitEasy helps friends and groups record shared expenses, calculate equal contributions, and track individual balances.
+SplitEasy is a full-stack group expense management application that helps friends and groups track shared expenses, manage members, and calculate individual balances.
 
-## Live Demo
-
-[Open SplitEasy](https://spliteasy-shatakshi-srivastava.vercel.app/)
-
-## GitHub Repository
-
-[View Source Code](https://github.com/Shatakshi14-dotcom/spliteasy-ShatakshiSrivastava)
+Built as part of the **CodGen Virtual Internship Program – Week 2 (MERN Full Stack Track).**
 
 ## Features
 
-- Create and manage expense groups
-- Add 2–6 group members
-- Record expenses with description, amount, and payer
-- View a list of recorded expenses
-- Delete expenses
+- Create and manage group members
+- Add and remove people
+- Record expenses with descriptions, amounts, and payer details
+- View recent expenses
+- Update and delete expenses through the REST API
+- Automatically delete a person's expenses when that person is removed
 - Calculate total group spending
-- Calculate equal expense share per member
-- View individual balances
-- Automatically save group and expense data using browser localStorage
-- Responsive dashboard interface
+- Calculate equal expense shares and individual balances
+- Persistent database storage using MongoDB Atlas
+- Responsive React dashboard
 
 ## Tech Stack
 
+**Frontend**
 - React
 - JavaScript
 - Vite
+- Axios
 - CSS3
 - Lucide React
-- Browser localStorage
 
-## How It Works
+**Backend**
+- Node.js
+- Express.js
+- Mongoose
+- MongoDB Atlas
+- REST API
 
-SplitEasy calculates each member's balance using:
+## Project Structure
 
-**Individual Balance = Total Amount Paid − Equal Share**
+```text
+SplitEasy-KabirSingh/
+│
+├── server/
+│   ├── models/
+│   │   ├── person.js
+│   │   └── expense.js
+│   ├── routes/
+│   │   └── api.js
+│   ├── .env.example
+│   ├── package.json
+│   └── server.js
+│
+├── src/
+│   ├── components/
+│   ├── api.js
+│   ├── App.jsx
+│   ├── App.css
+│   └── main.jsx
+│
+├── public/
+├── package.json
+└── README.md
+```
 
-A positive balance means the member is owed money. A negative balance means the member owes money.
+## REST API Endpoints
 
-### Example
+Base URL: `http://localhost:5000/api`
 
-For a group of three members:
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/people` | Get all people |
+| POST | `/people` | Add a person |
+| DELETE | `/people/:id` | Delete a person and their expenses |
+| GET | `/expenses` | Get all expenses |
+| POST | `/expenses` | Create an expense |
+| PUT | `/expenses/:id` | Update an expense |
+| DELETE | `/expenses/:id` | Delete an expense |
 
-| Member | Amount Paid | Equal Share | Balance |
-|---|---:|---:|---:|
-| Aman | ₹900 | ₹400 | +₹500 |
-| Riya | ₹300 | ₹400 | −₹100 |
-| Karan | ₹0 | ₹400 | −₹400 |
+### Validation
 
-Total Expenses: ₹1,200
+- Person name is required.
+- Duplicate people are rejected.
+- Expense description is required.
+- Expense amount must be greater than zero.
+- The payer must be an existing person.
+- Invalid IDs and missing records return appropriate errors.
 
-## Run Locally
+## How to Run Locally
 
 ### Prerequisites
 
 - Node.js
 - npm
+- MongoDB Atlas account
 
-### Installation
+### 1. Clone the repository
 
-1. Clone the repository:
+```bash
+git clone https://github.com/kabirsinghapril-collab/spliteasy-KabirSingh.git
+cd SplitEasy-KabirSingh
+```
 
-   ```bash
-   git clone https://github.com/Shatakshi14-dotcom/spliteasy-ShatakshiSrivastava.git
-   ```
+### 2. Install frontend dependencies
 
-2. Navigate to the project directory:
+```bash
+npm install
+```
 
-   ```bash
-   cd spliteasy-ShatakshiSrivastava
-   ```
+### 3. Install backend dependencies
 
-3. Install dependencies:
+```bash
+cd server
+npm install
+```
 
-   ```bash
-   npm install
-   ```
+### 4. Configure environment variables
 
-4. Start the development server:
+Create a `.env` file inside the `server` directory.
 
-   ```bash
-   npm run dev
-   ```
+Use the `.env.example` file as a reference.
 
-5. Open the localhost URL shown in your terminal.
+```env
+MONGO_URI=your_mongodb_connection_string
+PORT=5000
+```
 
-### Production Build
+Replace the placeholder with your MongoDB Atlas connection string.
+
+### 5. Start the backend
+
+From the `server` directory:
+
+```bash
+npm run dev
+```
+
+The backend runs at:
+
+`http://localhost:5000`
+
+### 6. Start the frontend
+
+Open another terminal in the project root:
+
+```bash
+npm run dev
+```
+
+The frontend runs at the Vite localhost URL, usually:
+
+`http://localhost:5173`
+
+## Data Persistence
+
+SplitEasy uses MongoDB Atlas to store people and expenses.
+
+The React frontend communicates with the Express backend using Axios.
+
+Data is retrieved from the database when the application starts, so saved people and expenses remain available after a browser refresh.
+
+## Testing
+
+The REST API can be tested using Thunder Client or Postman.
+
+Test the seven endpoints, including successful requests and invalid input cases.
+
+## Production Build
+
+From the project root:
 
 ```bash
 npm run build
 ```
 
-## Data Storage
+## Security
 
-The application uses browser localStorage to preserve group and expense information across page refreshes on the same browser.
-
-Data is stored locally and is not synchronized between different users or devices.
-
-## Deployment
-
-Deployed using Vercel.
-
-Live URL: https://spliteasy-shatakshi-srivastava.vercel.app/
+- Database credentials are stored in environment variables.
+- `.env` files are excluded from Git.
+- Never commit MongoDB credentials or other secrets to the repository.
 
 ## Author
 
-**Shatakshi Srivastava**
+**Kabir Singh**
 
-GitHub: [@Shatakshi14-dotcom](https://github.com/Shatakshi14-dotcom)
+GitHub: https://github.com/kabirsinghapril-collab
 
 ---
 
-Built as part of the CodGen Virtual Internship Program – Week 1.
+Built with React, Node.js, Express, and MongoDB as part of the CodGen Virtual Internship Program.
